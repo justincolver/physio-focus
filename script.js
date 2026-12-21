@@ -2,9 +2,9 @@ const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('#nav');
 
 const navigationLabels = {
-  'clients.html': 'For Individuals',
-  'professional-development.html': 'For Professionals',
-  'corporates.html': 'For Organisations'
+  'clients.html': 'Physio-led Pilates',
+  'professional-development.html': 'CPD Courses',
+  'corporates.html': 'Corporate Workshops'
 };
 
 Object.entries(navigationLabels).forEach(([page, label]) => {

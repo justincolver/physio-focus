@@ -1,0 +1,63 @@
+.pilates {background:#fffaf4;color:#30342b;text-align:center;padding-bottom:28px;font:500 clamp(15px,1.4vw,18px)/1.4 var(--sans)}
+.pilates :is(h1,h2,h3,p,ol) {margin:0}
+.pilates :is(h1,h2,h3) {font:400 1.9em/1.08 var(--serif);letter-spacing:-.015em}
+.pilates h2 {font-size:2.55em}
+.pilates h2+p {margin-top:10px}
+.pilates a {display:inline-flex;align-items:center;justify-content:center;gap:16px;background:white;color:#30342b;font-size:.93em;font-weight:700;min-height:3.1em;padding:0 1.65em;border-radius:8px}
+.pilates a::after {content:"";width:1.1em;height:.82em;background:currentColor;clip-path:polygon(0 45%,87% 45%,56% 6%,63% 0,100% 50%,63% 100%,56% 94%,87% 55%,0 55%)}
+.studio {background:linear-gradient(100deg,#505239 0%,#505239 42%,rgba(76,79,52,.86) 61%,transparent 76%),url('assets/social-reformer-studio.png') right 68% / 62% auto no-repeat,#505239;color:white;text-align:left;padding:2.25em 0}
+.studio>div {width:90%;max-width:1200px;margin:auto}
+.studio h1 {font-size:clamp(28px,3.65vw,48px);max-width:min(59vw,17em);text-wrap:balance}
+.studio h1+p {max-width:min(58vw,36em);font-size:1.05em;margin:10px 0 16px}
+.start {width:85.5%;max-width:1140px;margin:auto;padding:2.35em 0 2.8em}
+.start>h2 {font-size:2.8em}
+.start>p {max-width:42em;margin:12px auto 0}
+#assessment {margin-top:2em;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:1.4em 2em;background:#eee9d9;padding:1.85em 2.3em 2em 3.25em;border-radius:16px}
+#assessment h2 {font-size:2.15em;font-weight:600}
+.assessment-copy {grid-column:1/-1;text-align:left;border-top:1px solid #ddd2be;padding-top:1.2em;line-height:1.55}
+.pilates summary {cursor:pointer;color:var(--olive-dark);font-weight:700;padding:.7em 0;min-height:44px;width:fit-content}
+.pilates details:not([open]) span:last-child,.pilates details[open] span:first-child {display:none}
+.pilates ul {padding-left:1.25em;margin:0}
+.pilates li+li {margin-top:.35em}
+#assessment>p {border-left:1px solid #ddd2be;padding-left:2em}
+#assessment strong {display:block;font:600 2.55em/1.2 var(--serif);margin-bottom:5px}
+.sessions {width:90%;max-width:1200px;margin:auto}
+.formats {display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin-top:2.3em;text-align:left}
+.formats article {border:1px solid #ddd2be;border-radius:16px;padding:1.35em 1.75em 1.8em;display:flex;flex-direction:column}
+.formats p {font-size:.94em}
+.formats strong {font-size:1.5em;margin-right:3px;vertical-align:middle}
+.formats h3+p {border-bottom:1px solid #ddd2be;padding:5px 0 9px;margin-bottom:12px}
+.formats details {font-size:.94em;margin-top:auto;line-height:1.5}
+.formats:has(details[open]) {align-items:start}
+.next-step {background:#505239;color:white;width:94%;max-width:1260px;margin:3.4em auto 0;padding:1.25em 1em 2em;border-radius:19px}
+.next-step a {margin-top:1.3em}
+.pilates a:hover {background:#f6e4ce;color:#30342b}
+@media(max-width:1000px){
+  #assessment {gap:2em}
+  #assessment,#assessment>p {padding-left:2em}
+  .formats article {padding:1.2em}
+  .formats h3 {font-size:1.6em}
+}
+@media(max-width:800px){
+  .studio {background-size:cover,cover;background-position:center,center 68%;background-image:linear-gradient(90deg,#41442df7,#41442da8),url('assets/social-reformer-studio.png')}
+  .studio h1,.studio h1+p {max-width:100%}
+  #assessment {grid-template-columns:1fr auto;padding:1.6em;gap:18px}
+  #assessment>p {padding-left:1em}
+  .formats {grid-template-columns:1fr;gap:16px;max-width:510px;margin:26px auto 0}
+  .formats h3 {font-size:2em}
+}
+@media(max-width:560px){
+  .studio h1 {font-size:clamp(26px,8.2vw,38px)}
+  .pilates h2,.start>h2 {font-size:2.15em}
+  #assessment {grid-template-columns:1fr;text-align:center}
+  #assessment>p {padding:0;border:0}
+  .pilates a {padding:0 12px;gap:10px}
+  .next-step {padding:2em 1em}
+}
+
+.pilates a {background:var(--coral);color:white}
+.pilates a:hover {background:var(--terracotta);color:white}
+.pilates summary {color:var(--terracotta)}
+.pilates summary:hover {text-decoration:underline;text-underline-offset:4px}
+.formats article {background:#fffdf9}
+.pilates li::marker {color:var(--terracotta)}

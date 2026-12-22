@@ -74,3 +74,38 @@ if (contactForm) {
     window.location.href = mailtoUrl;
   });
 }
+
+function setupMobileCarousel(selector, label) {
+  const row = document.querySelector(selector);
+  if (!row || row.children.length < 2) return;
+  const cards = Array.from(row.children);
+  const slideWidth = () => cards[1].offsetLeft - cards[0].offsetLeft || row.clientWidth;
+  const dots = document.createElement('div');
+  dots.className = 'fit-dots';
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', label);
+  const buttons = cards.map((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', (index + 1) + ' of ' + cards.length + ': ' + (card.querySelector('h3, footer b')?.textContent || label));
+    button.addEventListener('click', () => {
+      row.scrollTo({
+        left: index * slideWidth(),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+    });
+    dots.append(button);
+    return button;
+  });
+  row.after(dots);
+  function updateDots() {
+    const active = Math.round(row.scrollLeft / slideWidth());
+    buttons.forEach((button, index) => button.setAttribute('aria-current', String(index === active)));
+  }
+  row.addEventListener('scroll', updateDots, {passive:true});
+  new ResizeObserver(updateDots).observe(row);
+  updateDots();
+}
+
+setupMobileCarousel('#individual-support .fit-grid', 'Individual support slides');
+setupMobileCarousel('.testimonials .quote-grid', 'Client feedback');
